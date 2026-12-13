@@ -167,3 +167,127 @@ right now we are starting with session 24 few topics on that
 session 24 - completed till slide 21 continue from 22
 
 next week i.e 12th December we will repick session 23
+
+
+Important: 
+This keyword in JS 
+35 slide continue -> 
+
+//non strict mode
+
+const object = {
+  message: 'Hello, World!',
+  getMessage() {
+    const message = 'Hello, Earth!';
+    return this.message;
+  }
+};
+console.log(object.getMessage()); // What is logged?
+
+
+function Outer() {
+  this.name = "outer";
+  this.innerFunction = function() {
+    console.log(this.name);
+  };
+}
+
+const outer1 = new Outer();
+const outer2 = new Outer();
+
+outer1.innerFunction();
+const innerFunction2 = outer2.innerFunction;
+innerFunction2();
+
+
+const company = {
+  brand: "TechCorp",
+  department: {
+    brand: "DevOps",
+    getBrand() {
+      return this.brand;
+    }
+  }
+};
+
+//Devops
+
+const object = {
+  message: 'Hello, World!',
+  logMessage() {
+    console.log(this.message); // What is logged?
+  }
+};
+setTimeout(object.logMessage, 1000);
+
+
+var length = 4;
+function callback() {
+  console.log(this.length); // What is logged?
+}
+const object = {
+  length: 5,
+  method(callback) {
+    callback();
+  }
+};
+object.method(callback, 1, 2);
+
+
+//global.courseList 
+let user = {
+    firstName: 'naman',
+    lastName: 'jindal',
+    age: 23,
+    courseList: [],
+    buyCourse: (courseName) => {
+        this.courseList.push(courseName) //error
+    },
+    getCourse: function(){
+        console.log(this.courseList);
+    }
+}
+user.buyCourse('rect');
+user.getCourse(); []
+
+
+
+
+function Outer() {
+  this.name = "outer";
+  this.innerFunction = function() {
+    console.log(this.name);
+  };
+}
+
+const outer1 = new Outer();
+const outer2 = new Outer();
+
+outer1.innerFunction(); //outer
+const innerFunction2 = outer2.innerFunction;
+innerFunction2(); 
+
+
+function Pet(name) {
+  this.name = name;
+  this.getName = () => this.name;
+}
+const cat = new Pet('Fluffy');
+
+console.log(cat.getName()); // What is logged? Fluffy
+
+
+const { getName } = cat;
+console.log(getName());     // What is logged? Fluufy
+
+
+is js a synchronous ir asynchronou
+how does js execute its asynchornous side?
+what is event loop? 
+diagram -> callstack browser level, event loop, queue 
+
+
+Session 25 -> started 
+async-js.js file
+
+

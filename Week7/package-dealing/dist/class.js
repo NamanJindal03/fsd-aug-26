@@ -40,10 +40,55 @@ class Student3 {
         console.log('my getter is called');
         return this._name; //to exact the value present in the object
     }
+    //advantage of setter and getters over public?/
+    // the advantage is we can customise or enforce what can be added 
+    // what rules it should follow. 
     getName() {
         return this._name;
     }
 }
+//it will have a lot of its own properties 
+// but it will also have all the properties and methods which it has 
+//extended -> student3 -> values and methods 
+class KgStudent extends Student3 {
+    _isAthelatic;
+    constructor(isAthlatic, name, age, standard, rollNumber, marks) {
+        super(name, age, standard, rollNumber, marks);
+        this._isAthelatic = isAthlatic;
+        this._marks = 200000000; //allow 
+        // this._standard = '10th' as _standard is private
+    }
+}
+const kg1 = new KgStudent(true, 'kido', 1, 'kg', 1, 0);
+// kg1._marks = 23232;
+// kg1._isAthelatic = false
+// kg1._rollNumber= 2;
+console.log(kg1);
+//mastersStudents inherited the properties of student3
+class MastersStudents extends Student3 {
+    #income;
+    constructor(income, name, age, standard, rollNumber, marks) {
+        super(name, age, standard, rollNumber, marks);
+        this.#income = income;
+        this._marks = 200000000; //allow 
+        // this._standard = '10th' as _standard is private
+    }
+    isTopper() {
+        console.log('call');
+        if (this._marks > 90 && this.#income > 2000000) {
+            return true;
+        }
+        else
+            return false;
+    }
+    get income() {
+        return this.#income;
+    }
+}
+const MS1 = new MastersStudents(232323231, 'kido', 1, 'kg', 1, 0);
+console.log(MS1.income);
+MS1.isTopper();
+console.log(MS1.giveStudentDescription());
 // class Student4{
 //     // name: string;
 //     // age: number;
@@ -84,4 +129,8 @@ const student20 = new Student3('Dipankar', 15, '12th', 3, 95); //alg
 console.log(student10);
 console.log(student20);
 export {};
+// multiple developers are working 
+//a senior developer created a classs which had to follow some strict riles
+//but unknownlig a new employe changed changes -> 
+// so that will be problem -> a class enforces ki yaar yh na hue
 //# sourceMappingURL=class.js.map

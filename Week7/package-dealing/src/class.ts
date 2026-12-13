@@ -1,11 +1,10 @@
 
 class Student3{
-
     private _name: string;
     private _age: number;
     private _standard: string;
     private _rollNumber: number;
-    private _marks: number;
+    protected _marks: number;
     //this = {} - blank object 
     /* 
         {
@@ -52,6 +51,54 @@ class Student3{
         return this._name
     }
 }
+
+//it will have a lot of its own properties 
+// but it will also have all the properties and methods which it has 
+//extended -> student3 -> values and methods 
+class KgStudent extends Student3 { //child class 
+    private _isAthelatic: boolean;
+
+    constructor(isAthlatic: boolean, name: string, age:number, standard:string, rollNumber:number, marks:number){
+        super(name, age, standard, rollNumber, marks)
+        this._isAthelatic = isAthlatic
+        this._marks = 200000000; //allow 
+        // this._standard = '10th' as _standard is private
+    }
+}
+
+const kg1 = new KgStudent(true, 'kido', 1, 'kg', 1, 0)
+// kg1._marks = 23232;
+// kg1._isAthelatic = false
+// kg1._rollNumber= 2;
+console.log(kg1)
+
+
+//mastersStudents inherited the properties of student3
+class MastersStudents extends Student3 {
+    #income: number;
+    constructor(income: number, name: string, age:number, standard:string, rollNumber:number, marks:number){
+        super(name, age, standard, rollNumber, marks)
+        this.#income = income;
+        this._marks = 200000000; //allow 
+        // this._standard = '10th' as _standard is private
+    }
+
+    isTopper():boolean {
+        console.log('call')
+        if(this._marks   > 90 && this.#income > 2000000){
+            return true
+        }
+        else return false
+    }
+
+    get income(){
+        return this.#income
+    }
+}
+const MS1 = new MastersStudents(232323231, 'kido', 1, 'kg', 1, 0)
+console.log(MS1.income)
+MS1.isTopper()
+console.log(MS1.giveStudentDescription());
 
 // class Student4{
 
